@@ -2,6 +2,7 @@
 
 use App\Domains\Settings\ManageUsers\Api\Controllers\UserController;
 use App\Domains\Vault\ManageVault\Api\Controllers\VaultController;
+use App\Http\Controllers\Api\ImportController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -22,4 +23,10 @@ Route::middleware('auth:sanctum')->name('api.')->group(function () {
 
     // vaults
     Route::apiResource('vaults', VaultController::class);
+    Route::get('/import', [ImportController::class, 'index']);
+    Route::post('/import', [ImportController::class, 'store']);
+    Route::get('/import/{importJob}', [ImportController::class, 'show']);
+    Route::post('/import/{importJob}/cancel', [ImportController::class, 'cancel']);
+    Route::get('/import/{importJob}/errors', [ImportController::class, 'errors']);
+    Route::get('/import/{importJob}/errors.csv', [ImportController::class, 'errorCsv']);
 });
